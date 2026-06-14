@@ -9,28 +9,6 @@ Physical chain:
     -> Laser frequency noise PSD  [Hz²/Hz]
     -> Allan deviation  σ_y(τ)
 
-Fixes applied vs uploaded isolution.py
----------------------------------------
-BUG 1  IP/GAS/spring-box series multiplication → Physically, IP is responsible for horizontal,
-       GAS for vertical; they are parallel for different DOFs, not series.
-       Modified to model by DOF separately, finally superpose in power domain (incoherent addition).
-BUG 2  IP Q=30 (extremely underdamped) → Changed to structural damping model per Bergmann et al.,
-       loss angle phi_h=1/5, equivalent Q≈2.5, consistent with AEI-SAS measurements.
-BUG 3  Simple second-order model infinite attenuation at high frequency → Introduce CoP bypass factor β,
-       high-frequency transmissivity converges to β instead of 0. Horizontal β_h=1e-4, vertical β_v=7e-4.
-BUG 4  spring_box as independent low-pass stage in series → Changed to parasitic resonance peak superposition,
-       add Lorentzian bump at 17 Hz (horizontal) and 35 Hz (vertical).
-BUG 5  sweep_f0 passes f0 to Sx_in parameter of residual_psd → Fix interface.
-       (This version of sweep_f0 is modified to scan CoP parameters, keep interface consistency.)
-BUG 6  L loop variable in sweep_L does not affect residual_psd → Fix.
-BUG 7  plot_sweep_Q calls undefined sweep_Q → Complete sweep_Q definition.
-BUG 8  np.trapz deprecated in numpy 2.x → Changed to np.trapezoid.
-BUG 9  __main__ prints parameters inconsistent with actual running parameters → Unify printing from AEI_SAS_PARAMS.
-BUG 10 magicwand naming has no physical meaning → Renamed to tuned_damper.
-BUG 11 plot_aei_sas_tf uses plt.show() → Changed to savefig.
-BUG 12 plot_aei_sas_tf misses STYLE context → Complete.
-BUG 13 Q_list defined but never used, sweep_Q undefined → Complete and call.
-
 References:
   Bergmann et al. (2018), CQG 35, 145002  [arXiv:1707.02903]
   Peterson (1993), USGS Open-File Report 93-322
